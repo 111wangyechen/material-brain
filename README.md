@@ -1,36 +1,187 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 创作素材脑 (Material Brain)
 
-## Getting Started
+内容创作者的"第二大脑"，核心价值是"收藏即整理，写稿即召回"。
 
-First, run the development server:
+## 项目简介
+
+"创作素材脑"是一个帮助自媒体/内容创作者高效管理素材的 Web 应用。通过 AI 智能分析和语义搜索，让你在写稿时能快速找到之前收藏的相关素材。
+
+### 核心功能
+
+- **素材录入**：支持手动粘贴文本和通过 URL 自动抓取网页内容
+- **AI 自动分析**：自动生成标题、摘要、标签、金句提取
+- **标签筛选**：预设多种标签类型和主题领域，快速筛选素材
+- **智能搜索**：支持关键词搜索和 AI 语义搜索
+- **素材管理**：查看、编辑、删除素材，灵活管理标签
+- **主题定制**：支持亮/暗模式切换、8 种主题色可选
+- **批量操作**：支持多选、批量删除、批量打标签
+
+### 技术栈
+
+- **前端**：React 19 + TypeScript + TailwindCSS
+- **后端**：Next.js 16 (App Router)
+- **数据库**：SQLite (better-sqlite3) + FTS5 全文搜索
+- **AI**：OpenAI 兼容 API
+
+## 快速开始
+
+### 1. 安装依赖
+
+```bash
+npm install
+```
+
+### 2. 配置环境变量
+
+复制环境变量模板：
+
+```bash
+cp .env.example .env.local
+```
+
+编辑 `.env.local` 文件，配置 AI API：
+
+```env
+# AI API 配置（必填，用于素材分析和语义搜索）
+OPENAI_API_KEY=your-api-key-here
+
+# AI API 基础 URL（可选，默认为 OpenAI 官方地址）
+# 如果使用其他兼容服务，请修改此地址
+OPENAI_API_BASE=https://api.openai.com/v1
+
+# AI 模型名称（可选，默认为 gpt-3.5-turbo）
+OPENAI_MODEL=gpt-3.5-turbo
+```
+
+### 3. 启动开发服务器
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+打开 [http://localhost:3000](http://localhost:3000) 查看应用。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. 构建生产版本
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## AI 功能说明
 
-To learn more about Next.js, take a look at the following resources:
+### 素材自动分析
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+当你添加素材时，系统会自动调用 AI 生成：
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **标题**：简洁的 10 字以内标题
+- **摘要**：100 字以内的内容摘要
+- **标签**：3-5 个相关标签
+- **金句**：提取的关键观点或金句
 
-## Deploy on Vercel
+### 语义搜索
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+支持自然语言搜索，例如：
+- "找一个关于职场沟通的案例"
+- "查找成长类的方法论素材"
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 支持的 AI 服务
+
+支持所有 OpenAI 兼容的 API 服务：
+- OpenAI 官方 API
+- Azure OpenAI
+- 其他兼容服务（如 Claude API 等）
+
+## 项目结构
+
+```
+material-brain/
+├── app/
+│   ├── api/
+│   │   ├── materials/    # 素材 CRUD API
+│   │   ├── tags/         # 标签 API
+│   │   ├── scrape/       # 网页抓取 API
+│   │   ├── search/       # 语义搜索 API
+│   │   └── ai/status/    # AI 状态检查 API
+│   ├── page.tsx          # 主页面
+│   ├── layout.tsx        # 布局
+│   └── globals.css       # 全局样式
+├── contexts/
+│   └── ThemeContext.tsx  # 主题上下文
+├── lib/
+│   ├── db.ts             # 数据库初始化
+│   └── ai.ts             # AI 服务模块
+├── types/
+│   └── index.ts          # TypeScript 类型定义
+└── material-brain.db     # SQLite 数据库
+```
+
+## 使用说明
+
+### 添加素材
+
+1. 点击右上角"添加素材"按钮（或按 `Ctrl+N`）
+2. 选择"粘贴文本"或"输入 URL"
+3. 输入内容后点击"保存并 AI 分析"
+4. 系统自动调用 AI 生成标题、摘要、标签、金句
+
+### 搜索素材
+
+- **关键词搜索**：在顶部搜索框输入关键词（按 `Ctrl+K` 快速聚焦）
+- **语义搜索**：输入自然语言描述你想要的内容
+
+### 筛选素材
+
+点击顶部标签栏的标签，可以筛选出带有该标签的素材。
+
+### 批量操作
+
+1. 点击"批量操作"进入选择模式（或按 `Ctrl+A` 全选）
+2. 勾选要操作的素材
+3. 点击底部操作栏进行批量删除或批量打标签
+
+### 快捷键
+
+| 快捷键 | 功能 |
+|--------|------|
+| `Ctrl+N` | 新建素材 |
+| `Ctrl+K` | 聚焦搜索框 |
+| `Ctrl+A` | 全选/取消全选 |
+| `Delete` | 删除选中 |
+| `Esc` | 取消选择/关闭弹窗 |
+
+### 主题设置
+
+点击右上角设置图标，可以：
+- 切换亮/暗模式
+- 选择 8 种主题色（海洋蓝、翠绿、紫罗兰、玑瑰红、琥珀橙、靛青、粉紫、石墨灰）
+
+## 数据存储
+
+项目使用 SQLite 数据库，数据文件 `material-brain.db` 会自动在项目根目录生成。
+
+## 开发计划
+
+### 已完成
+
+- [x] 素材增删改查
+- [x] 标签管理
+- [x] 关键词搜索
+- [x] 网页内容抓取
+- [x] 响应式 UI
+- [x] 主题系统（亮/暗模式 + 自定义主题色）
+- [x] 批量操作（多选、批量删除、批量打标签）
+- [x] 快捷键支持
+- [x] AI 自动分析（标题、摘要、标签、金句）
+- [x] AI 语义搜索
+
+### 待开发
+
+- [ ] 用户账户系统
+- [ ] 云端同步
+- [ ] 导出功能
+- [ ] 移动端优化
+
+## 许可证
+
+MIT
